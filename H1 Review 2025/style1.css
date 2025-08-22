@@ -1,0 +1,14 @@
+input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+}
+
+input[type="email"]:focus {
+  border-color: #2a7ae2;
+  outline: none;
+  box-shadow: 0 0 5px rgba(42, 122, 226, 0.5);
+}

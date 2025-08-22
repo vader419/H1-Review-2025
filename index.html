@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H1 Organizational Review – 2025</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="cospharm-logo.png" alt="Cospharm Logo" class="logo" />
+    <h1>H1 Organizational Review – 2025</h1>
+    <p>Your feedback helps us grow and improve.</p>
+  </header>
+
+  <!-- Replace YOUR_FORM_ENDPOINT with your actual Formspree URL -->
+  <form action="https://formspree.io/f/xanbrodd" method="POST" id="survey-form">
+
+    <!-- Section 1 -->
+    <fieldset>
+      <legend>Organization Performance for H1</legend>
+
+      <label>1. How would you rate the overall performance of the organization in:</label>
+      <div class="scale">
+        <span>Poor</span>
+        <label><input type="radio" name="org-performance" value="1" required />1</label>
+        <label><input type="radio" name="org-performance" value="2" />2</label>
+        <label><input type="radio" name="org-performance" value="3" />3</label>
+        <label><input type="radio" name="org-performance" value="4" />4</label>
+        <label><input type="radio" name="org-performance" value="5" />5</label>
+        <span>Excellent</span>
+      </div>
+
+      <label>2. Do you feel the organization's goals and vision are clearly communicated to employees?</label>
+      <select name="goals-clarity">
+        <option>Yes</option>
+        <option>No</option>
+        <option>Somewhat</option>
+      </select>
+      <textarea name="goals-explanation" placeholder="Please explain your answer:"></textarea>
+
+      <label>3. How effectively does the organization respond to challenges and changes in the industry:</label>
+      <div class="scale">
+        <span>Not effective</span>
+        <label><input type="radio" name="industry-response" value="1" />1</label>
+        <label><input type="radio" name="industry-response" value="2" />2</label>
+        <label><input type="radio" name="industry-response" value="3" />3</label>
+        <label><input type="radio" name="industry-response" value="4" />4</label>
+        <label><input type="radio" name="industry-response" value="5" />5</label>
+        <span>Very effective</span>
+      </div>
+
+      <label>4. What do you think the organization does well?</label>
+      <textarea name="org-strengths"></textarea>
+
+      <label>5. In what areas do you think the organization could improve?</label>
+      <textarea name="org-improvements"></textarea>
+    </fieldset>
+
+    <!-- Section 2 -->
+    <fieldset>
+      <legend>Management Performance for H1</legend>
+
+      <label>6. How would you rate the communication from management:</label>
+      <div class="scale">
+        <span>Poor</span>
+        <label><input type="radio" name="mgmt-comm" value="1" />1</label>
+        <label><input type="radio" name="mgmt-comm" value="2" />2</label>
+        <label><input type="radio" name="mgmt-comm" value="3" />3</label>
+        <label><input type="radio" name="mgmt-comm" value="4" />4</label>
+        <label><input type="radio" name="mgmt-comm" value="5" />5</label>
+        <span>Excellent</span>
+      </div>
+
+      <label>7. Do you feel management is approachable and supportive?</label>
+      <select name="mgmt-supportive">
+        <option>Yes</option>
+        <option>No</option>
+        <option>Somewhat</option>
+      </select>
+      <textarea name="mgmt-supportive-explanation" placeholder="Please explain your answer:"></textarea>
+
+      <label>8. How satisfied are you with the feedback and recognition you receive from management?</label>
+      <div class="scale">
+        <span>Not satisfied</span>
+        <label><input type="radio" name="feedback-satisfaction" value="1" />1</label>
+        <label><input type="radio" name="feedback-satisfaction" value="2" />2</label>
+        <label><input type="radio" name="feedback-satisfaction" value="3" />3</label>
+        <label><input type="radio" name="feedback-satisfaction" value="4" />4</label>
+        <label><input type="radio" name="feedback-satisfaction" value="5" />5</label>
+        
+        <span>Very satisfied</span>
+      </div>
+
+      <label>9. Do you feel management listens to employee concerns and suggestions?</label>
+      <select name="mgmt-listens">
+        <option>Yes</option>
+        <option>No</option>
+        <option>Somewhat</option>
+      </select>
+      <textarea name="mgmt-listens-examples" placeholder="Please provide examples if possible:"></textarea>
+
+      <label>10. What could management do differently to better support you and your team?</label>
+      <textarea name="mgmt-support-suggestions"></textarea>
+    </fieldset>
+
+    <!-- Section 3 -->
+    <fieldset>
+      <legend>Suggestions for Change in H2</legend>
+
+      <label>11. If you could change one thing about the organization, what would it be?</label>
+      <textarea name="change-one-thing"></textarea>
+
+      <label>12. Are there any processes or policies you feel need improvement? Please specify.</label>
+      <textarea name="policy-improvements"></textarea>
+
+      <label>13. What additional resources or support would help you perform your job better?</label>
+      <textarea name="resources-needed"></textarea>
+
+      <label>14. Do you have any other suggestions or comments that could help improve the organization?</label>
+      <textarea name="final-comments"></textarea>
+    </fieldset>
+
+    <button type="submit">Submit Review</button>
+  </form>
+
+  <!-- Redirect Script -->
+  <script>
+    const form = document.getElementById('survey-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(response => {
+        if (response.ok) {
+          window.location.href = 'thankyou.html';
+        } else {
+          alert('Submission failed. Please try again.');
+        }
+      }).catch(error => {
+        alert('Error submitting form.');
+      });
+    });
+  </script>
+</body>
+</html>
